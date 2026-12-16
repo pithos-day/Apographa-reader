@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { textIds, textLang, textRows } from '../lib/texts.ts';
+
+export function getStaticPaths() {
+  return textIds().map((id) => ({ params: { id } }));
+}
+
+const { id } = Astro.params;
+const rows = textRows(id);
+---
+
+<Base title={`${id} – Apographa`}>
+  <a class="site" href="/">Apographa</a>
+  <h1>{id}</h1>
+  <main lang={textLang(id)}>
+    {
+      rows.map((row) => (
+        <div
+          class:list={['row', row.verse ? 'verse' : 'prose', { 'opens-section': row.opensSection }]}
+          id={row.id}
+          data-loc={row.loc}
+        >
+          {row.numbered && (
+            <a class="loc" href={`#${row.loc}`}>
+              {row.loc}
+            </a>
+          )}
+          <p>{row.text}</p>
+          {row.witness && <p class="witness">{row.witness}</p>}
+        </div>
+      ))
+    }
+  </main>
+</Base>
+
+<script>
+  import { resolveRange } from '../lib/range.ts';
+
+  /** URL のフラグメントが指す箇所 (範囲なら全体) を強調し、範囲なら始まりへ移る。 */
+  function markTarget(): void {
+    for (const row of document.querySelectorAll('.row.hit')) row.classList.remove('hit');
+    const target = decodeURIComponent(location.hash.slice(1));
+    const range = resolveRange(target, (loc) => document.getElementById(loc) !== null);
+    if (!range) return;
+    const [start, end] = range;
+    const rows = [...document.querySelectorAll<HTMLElement>('.row')];
+    const first = rows.findIndex((row) => row.dataset.loc === start);
+    const last = rows.findLastIndex((row) => row.dataset.loc === end);
+    // 同じ loc の行は離れた所にもある。1 つの箇所ならその loc の行だけ、範囲なら始まりから終わりまでを強調する
+    const hits =
+      start === end
+        ? rows.filter((row) => row.dataset.loc === start)
+        : rows.slice(first, Math.max(first, last) + 1);
+    for (const row of hits) row.classList.add('hit');
+    // 1 つの箇所ならブラウザが id へ移る。範囲はどの id とも一致しないので、ここで始まりへ移る
+    if (target !== start) rows[first]?.scrollIntoView();
+  }
+
+  markTarget();
+  window.addEventListener('hashchange', markTarget);
+</script>

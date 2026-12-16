@@ -1,14 +1,19 @@
 ---
+import Base from '../layouts/Base.astro';
+import { textIds } from '../lib/texts.ts';
+
+const ids = textIds();
 ---
 
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Apographa</title>
-  </head>
-  <body>
-    <h1>Apographa</h1>
-  </body>
-</html>
+<Base title="Apographa">
+  <h1>Apographa</h1>
+  <ul class="texts">
+    {
+      ids.map((id) => (
+        <li>
+          <a href={`/${id}/`}>{id}</a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

@@ -1,0 +1,27 @@
+---
+import '../styles/reader.css';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <footer>
+      テキストは <a href="https://github.com/pithos-day/Apographa">Apographa</a> のもので、<a
+        href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a
+      >。
+    </footer>
+  </body>
+</html>
