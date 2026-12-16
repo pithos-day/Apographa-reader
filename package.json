@@ -12,7 +12,8 @@
     "lint": "biome check .",
     "lint:fix": "biome check --write .",
     "prepare": "husky",
-    "lint-staged": "lint-staged"
+    "lint-staged": "lint-staged",
+    "knip": "knip"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs,json,jsonc,astro,css,yaml,yml}": [
@@ -42,6 +43,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
     "husky": "^9.1.7",
+    "knip": "^6.56.0",
     "lint-staged": "^17.7.0"
   }
 }
