@@ -10,7 +10,14 @@
     "preview": "astro preview",
     "astro": "astro",
     "lint": "biome check .",
-    "lint:fix": "biome check --write ."
+    "lint:fix": "biome check --write .",
+    "prepare": "husky",
+    "lint-staged": "lint-staged"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,json,jsonc,astro,css,yaml,yml}": [
+      "biome check --write --no-errors-on-unmatched"
+    ]
   },
   "author": "pithos",
   "license": "MIT",
@@ -33,6 +40,8 @@
     "astro": "^7.5.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.11"
+    "@biomejs/biome": "^2.6.11",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0"
   }
 }
