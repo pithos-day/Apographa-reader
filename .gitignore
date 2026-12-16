@@ -24,3 +24,6 @@ pnpm-debug.log*
 # editor settings
 .idea/
 .vscode/
+
+# CI がここに Apographa を checkout する (.github/workflows/deploy.yml)
+apographa/
