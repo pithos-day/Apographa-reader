@@ -13,7 +13,8 @@
     "lint:fix": "biome check --write .",
     "prepare": "husky",
     "lint-staged": "lint-staged",
-    "knip": "knip"
+    "knip": "knip",
+    "check": "astro check"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,mjs,json,jsonc,astro,css,yaml,yml}": [
@@ -41,9 +42,11 @@
     "astro": "^7.5.2"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.11",
     "husky": "^9.1.7",
     "knip": "^6.56.0",
-    "lint-staged": "^17.7.0"
+    "lint-staged": "^17.7.0",
+    "typescript": "^6.0.3"
   }
 }
